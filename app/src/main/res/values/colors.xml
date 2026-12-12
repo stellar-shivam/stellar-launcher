@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_app">#070D0B</color>
+    <color name="bg_card">#111F19</color>
+    <color name="bg_topbar">#0B1511</color>
+    <color name="bg_surface">#162921</color>
+    <color name="bg_taskbar">#EE08110E</color>
+    <color name="bg_start_menu">#F507100C</color>
+    <color name="bg_tab_active">#059669</color>
+    <color name="bg_unfocus_active">#B45309</color>
+    <color name="bg_close">#7F1D1D</color>
+    <color name="border_window">#203A2E</color>
+    <color name="text_primary">#ECFDF5</color>
+    <color name="text_secondary">#8FB0A0</color>
+    <color name="stellar_glow">#34D399</color>
+    <color name="status_ok">#34D399</color>
+    <color name="status_missing">#FCA5A5</color>
+    <color name="ic_launcher_bg">#0A2219</color>
+</resources>

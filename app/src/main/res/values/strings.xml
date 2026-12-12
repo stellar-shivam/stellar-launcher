@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Stellar Launcher</string>
+    <string name="perm_title">Stellar Launcher Permissions</string>
+    <string name="perm_subtitle">Grant permissions to show the bottom taskbar, Start Menu, and floating web windows.</string>
+    <string name="perm_overlay_title">Display over other apps</string>
+    <string name="perm_overlay_desc">Required for the taskbar, Start Menu, and floating web windows.</string>
+    <string name="perm_notif_title">Notifications (Android 13+)</string>
+    <string name="perm_notif_desc">Required for the persistent service notification.</string>
+    <string name="btn_grant_overlay">Open Overlay Settings</string>
+    <string name="btn_grant_notif">Allow Notifications</string>
+    <string name="btn_open_notif_settings">Open Notification Settings</string>
+    <string name="status_granted">Granted</string>
+    <string name="status_missing">Missing</string>
+    <string name="dialog_overlay_title">Overlay Permission Needed</string>
+    <string name="dialog_overlay_msg">Enable "Display over other apps" for Stellar Launcher so the taskbar and Start Menu stay accessible.</string>
+    <string name="dialog_notif_title">Notification Permission Needed</string>
+    <string name="dialog_notif_msg">Allow notifications so Android 14 keeps the Stellar taskbar and floating windows alive.</string>
+    <string name="dialog_open_settings">Open Settings</string>
+    <string name="dialog_allow">Allow</string>
+    <string name="dialog_cancel">Later</string>
+
+    <string name="start_label">Start</string>
+    <string name="start_search_hint">Search apps or enter URL...</string>
+    <string name="start_btn_web">Web</string>
+    <string name="start_btn_pin">+Pin</string>
+    <string name="start_section_web">Pinned Web Apps</string>
+    <string name="start_section_apps">All Apps</string>
+    <string name="start_loading_apps">Loading apps...</string>
+    <string name="start_no_apps_match">No matching apps</string>
+    <string name="start_btn_desktop">Desktop</string>
+    <string name="start_btn_close_webs">Close Webs</string>
+
+    <string name="settings_title">Stellar Settings</string>
+    <string name="settings_back">‹ Back</string>
+    <string name="settings_animations">Light UI animations</string>
+    <string name="settings_minimize_taskbar_only">Minimize straight to taskbar (hide circles)</string>
+    <string name="settings_bubble_size">Minimized circle size:</string>
+    <string name="settings_desktop_default">Default web Desktop view</string>
+    <string name="settings_dark_websites">Dark theme on all websites</string>
+    <string name="settings_zoom_default">Default web zoom:</string>
+    <string name="settings_default_home">Set Stellar as Default Launcher</string>
+    <string name="settings_exit_stellar">Exit Taskbar &amp; Windows</string>
+
+    <string name="btn_zoom_out">-</string>
+    <string name="btn_zoom_in">+</string>
+    <string name="btn_desktop">PC</string>
+    <string name="btn_unfocus">Unf</string>
+    <string name="btn_minimize">_</string>
+    <string name="btn_close">X</string>
+    <string name="btn_back">‹</string>
+    <string name="btn_reload">↻</string>
+    <string name="btn_go">Go</string>
+    <string name="btn_new_win">+Win</string>
+    <string name="btn_start_shortcut">Start</string>
+    <string name="hint_url">Enter URL or search...</string>
+    <string name="max_windows_msg">Max floating web windows (%d) open for low-RAM stability.</string>
+    <string name="pinned_msg">Pinned to Start Menu</string>
+    <string name="app_launch_error">Unable to open app</string>
+    <string name="taskbar_stop_share">Stop Share</string>
+    <string name="screenshare_stopped">Screen share stopped</string>
+
+    <string name="notif_channel_name">Stellar Launcher Overlay</string>
+    <string name="notif_title">Stellar Launcher Active</string>
+    <string name="notif_text_idle">Taskbar ready. Tap to open Start Menu.</string>
+    <string name="notif_text_plural">Taskbar + %d web windows open.</string>
+    <string name="notif_text_single">Taskbar + 1 web window open.</string>
+    <string name="notif_action_start">Start Menu</string>
+    <string name="notif_action_exit">Exit</string>
+</resources>

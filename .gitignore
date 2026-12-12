@@ -1,0 +1,20 @@
+# Gradle & build outputs
+.gradle/
+build/
+app/build/
+*.apk
+*.ap_
+*.aab
+*.dex
+
+# Local IDE / SDK paths
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Persistent agent cache
+.antig_cache/
+
+# Compiled desktop bridge binary
+desktop-bridge/*.exe

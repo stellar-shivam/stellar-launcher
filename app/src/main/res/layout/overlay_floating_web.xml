@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.floatingweb.app.OverlayRootLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/overlayRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/windowContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_overlay_window"
+        android:orientation="vertical"
+        android:padding="1dp">
+
+        <com.floatingweb.app.DraggableBarLayout
+            android:id="@+id/topBar"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:background="@color/bg_topbar"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingStart="2dp"
+                android:paddingEnd="3dp"
+                android:text="⋮⋮"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvWindowTitle"
+                android:layout_width="0dp"
+                android:layout_height="26dp"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_tab_inactive"
+                android:ellipsize="end"
+                android:gravity="center_vertical"
+                android:maxLines="1"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:text="@string/app_name"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnZoomOut"
+                android:layout_width="22dp"
+                android:layout_height="26dp"
+                android:layout_marginEnd="2dp"
+                android:background="@drawable/bg_tab_inactive"
+                android:gravity="center"
+                android:text="@string/btn_zoom_out"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvZoomLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:layout_marginEnd="2dp"
+                android:gravity="center"
+                android:minWidth="30dp"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:text="100%"
+                android:textColor="@color/text_secondary"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnZoomIn"
+                android:layout_width="22dp"
+                android:layout_height="26dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_tab_inactive"
+                android:gravity="center"
+                android:text="@string/btn_zoom_in"
+                android:textColor="@color/text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnDesktop"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_tab_inactive"
+                android:gravity="center"
+                android:maxLines="1"
+                android:paddingStart="5dp"
+                android:paddingEnd="5dp"
+                android:text="@string/btn_desktop"
+                android:textColor="@color/text_primary"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnUnfocus"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_unfocus_idle"
+                android:gravity="center"
+                android:maxLines="1"
+                android:paddingStart="5dp"
+                android:paddingEnd="5dp"
+                android:text="@string/btn_unfocus"
+                android:textColor="@color/text_secondary"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnMinimize"
+                android:layout_width="22dp"
+                android:layout_height="26dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_tab_inactive"
+                android:gravity="center"
+                android:text="@string/btn_minimize"
+                android:textColor="@color/text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/btnFullscreen"
+                android:layout_width="22dp"
+                android:layout_height="26dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_tab_inactive"
+                android:contentDescription="Toggle fullscreen"
+                android:padding="4dp"
+                android:src="@drawable/ic_fullscreen" />
+
+            <TextView
+                android:id="@+id/btnClose"
+                android:layout_width="22dp"
+                android:layout_height="26dp"
+                android:background="@drawable/bg_close_btn"
+                android:gravity="center"
+                android:text="@string/btn_close"
+                android:textColor="@color/status_missing"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </com.floatingweb.app.DraggableBarLayout>
+
+        <ProgressBar
+            android:id="@+id/pageProgress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:indeterminate="false"
+            android:max="100"
+            android:progressDrawable="@android:drawable/progress_horizontal"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/urlBar"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:background="@color/bg_topbar"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/btnBack"
+                android:layout_width="24dp"
+                android:layout_height="26dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_tab_inactive"
+                android:gravity="center"
+                android:text="@string/btn_back"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnReload"
+                android:layout_width="24dp"
+                android:layout_height="26dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_tab_inactive"
+                android:gravity="center"
+                android:text="@string/btn_reload"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etUrl"
+                android:layout_width="0dp"
+                android:layout_height="28dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_url_input"
+                android:hint="@string/hint_url"
+                android:imeOptions="actionGo"
+                android:inputType="textUri"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:singleLine="true"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/btnGo"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:layout_marginStart="3dp"
+                android:background="@drawable/bg_tab_active"
+                android:gravity="center"
+                android:paddingStart="7dp"
+                android:paddingEnd="7dp"
+                android:text="@string/btn_go"
+                android:textColor="@color/text_primary"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnNewWin"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:layout_marginStart="3dp"
+                android:background="@drawable/bg_tab_inactive"
+                android:gravity="center"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:text="@string/btn_new_win"
+                android:textColor="@color/text_primary"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnOpenHub"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:layout_marginStart="3dp"
+                android:background="@drawable/bg_tab_inactive"
+                android:gravity="center"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:text="@string/btn_start_shortcut"
+                android:textColor="@color/text_primary"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <FrameLayout
+                android:id="@+id/webViewContainer"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <ImageView
+                android:id="@+id/resizeHandle"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_gravity="bottom|end"
+                android:contentDescription="Resize window"
+                android:padding="4dp"
+                android:src="@drawable/ic_resize_handle" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/bubbleView"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="@drawable/bg_bubble"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvBubbleBadge"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="W"
+            android:textColor="@color/text_primary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
+</com.floatingweb.app.OverlayRootLayout>
