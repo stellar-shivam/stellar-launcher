@@ -38,6 +38,7 @@
     <string name="settings_bubble_size">Minimized circle size:</string>
     <string name="settings_desktop_default">Default web Desktop view</string>
     <string name="settings_dark_websites">Dark theme on all websites</string>
+    <string name="settings_ad_blocker">Block ads &amp; trackers in web windows</string>
     <string name="settings_zoom_default">Default web zoom:</string>
     <string name="settings_default_home">Set Stellar as Default Launcher</string>
     <string name="settings_exit_stellar">Exit Taskbar &amp; Windows</string>
@@ -57,6 +58,11 @@
     <string name="max_windows_msg">Max floating web windows (%d) open for low-RAM stability.</string>
     <string name="pinned_msg">Pinned to Start Menu</string>
     <string name="app_launch_error">Unable to open app</string>
+    <string name="app_opt_open">Open</string>
+    <string name="app_opt_open_desktop">Open in Desktop View</string>
+    <string name="app_opt_info">App Info</string>
+    <string name="app_opt_uninstall">Uninstall</string>
+    <string name="app_opt_unpin">Unpin</string>
     <string name="taskbar_stop_share">Stop Share</string>
     <string name="screenshare_stopped">Screen share stopped</string>
 

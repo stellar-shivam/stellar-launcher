@@ -117,6 +117,7 @@ object HubPrefs {
     private const val KEY_ANIMATIONS_ENABLED = "animations_enabled"
     private const val KEY_MINIMIZE_TASKBAR_ONLY = "minimize_taskbar_only"
     private const val KEY_DARK_WEBSITES = "dark_websites_enabled"
+    private const val KEY_AD_BLOCKER = "ad_blocker_enabled"
 
     const val MIN_BUBBLE_DP = 24
     const val MAX_BUBBLE_DP = 56
@@ -223,6 +224,17 @@ object HubPrefs {
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             .edit()
             .putBoolean(KEY_DARK_WEBSITES, enabled)
+            .apply()
+    }
+
+    fun getAdBlockerEnabled(context: Context): Boolean =
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .getBoolean(KEY_AD_BLOCKER, true)
+
+    fun setAdBlockerEnabled(context: Context, enabled: Boolean) {
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putBoolean(KEY_AD_BLOCKER, enabled)
             .apply()
     }
 

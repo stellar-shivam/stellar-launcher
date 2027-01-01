@@ -21,6 +21,7 @@ import android.hardware.display.VirtualDisplay
 import android.media.ImageReader
 import android.media.projection.MediaProjection
 import android.media.projection.MediaProjectionManager
+import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.HandlerThread
@@ -51,6 +52,7 @@ import android.webkit.JsResult
 import android.webkit.PermissionRequest
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -229,6 +231,7 @@ class FloatingWebService : Service() {
         }
 
         ensureTaskbarAttached()
+        AdBlocker.init(this)
         AppCatalog.loadAppsAsync(this) { apps ->
             appsAdapter?.submitApps(apps)
             updateAppsStatusLabel()
@@ -744,6 +747,10 @@ class FloatingWebService : Service() {
         gvApps.setOnItemClickListener { _, _, position, _ ->
             launchInstalledApp(adapter.getItem(position))
         }
+        gvApps.setOnItemLongClickListener { _, _, position, _ ->
+            showAppOptionsDialog(adapter.getItem(position))
+            true
+        }
 
         root.findViewById<View>(R.id.btnStartDesktop).setOnClickListener {
             hideStartMenu()
@@ -825,6 +832,7 @@ class FloatingWebService : Service() {
         val swMinimizeTaskbarOnly = root.findViewById<Switch>(R.id.swMinimizeTaskbarOnly)
         val swDesktopDefault = root.findViewById<Switch>(R.id.swDesktopDefault)
         val swDarkWebsites = root.findViewById<Switch>(R.id.swDarkWebsites)
+        val swAdBlocker = root.findViewById<Switch>(R.id.swAdBlocker)
         val tvZoomValue = root.findViewById<TextView>(R.id.tvSettingsZoomValue)
         val seekBubbleSize = root.findViewById<SeekBar>(R.id.seekSettingsBubbleSize)
         val tvBubbleValue = root.findViewById<TextView>(R.id.tvSettingsBubbleValue)
@@ -851,6 +859,15 @@ class FloatingWebService : Service() {
             HubPrefs.setDarkWebsitesEnabled(this, checked)
             sessions.forEach { session ->
                 applyDarkModeToWebView(session)
+                session.webView.reload()
+            }
+        }
+
+        swAdBlocker.isChecked = HubPrefs.getAdBlockerEnabled(this)
+        swAdBlocker.setOnCheckedChangeListener { _, checked ->
+            HubPrefs.setAdBlockerEnabled(this, checked)
+            sessions.forEach { session ->
+                AdBlocker.applyCosmeticFilter(session.webView, checked)
                 session.webView.reload()
             }
         }
@@ -956,12 +973,9 @@ class FloatingWebService : Service() {
                     val zoom = HubPrefs.getDefaultZoom(this@FloatingWebService)
                     createFloatingWindow(item.url, item.title, desktop, zoom, loadImmediately = true)
                 }
-                if (item.custom) {
-                    setOnLongClickListener {
-                        HubPrefs.removeCustomShortcut(this@FloatingWebService, item.url)
-                        renderPinnedWebApps()
-                        true
-                    }
+                setOnLongClickListener {
+                    showPinnedWebOptionsDialog(item)
+                    true
                 }
             }
             container.addView(chip)
@@ -1016,6 +1030,95 @@ class FloatingWebService : Service() {
                     Intent.FLAG_ACTIVITY_NEW_TASK or
                         Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED
                 )
+            }
+            startActivity(intent)
+        } catch (_: Exception) {
+            Toast.makeText(this, R.string.app_launch_error, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun showAppOptionsDialog(app: InstalledApp) {
+        val options = arrayOf(
+            getString(R.string.app_opt_open),
+            getString(R.string.app_opt_info),
+            getString(R.string.app_opt_uninstall)
+        )
+        try {
+            val builder = AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(app.label)
+                .setItems(options) { _, which ->
+                    when (which) {
+                        0 -> launchInstalledApp(app)
+                        1 -> openAppInfo(app.packageName)
+                        2 -> uninstallApp(app.packageName)
+                    }
+                }
+                .setNegativeButton(R.string.btn_close, null)
+            app.icon?.let { builder.setIcon(it) }
+            val dialog = builder.create()
+            dialog.window?.setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY)
+            dialog.show()
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun showPinnedWebOptionsDialog(item: ShortcutItem) {
+        val options = mutableListOf(
+            getString(R.string.app_opt_open),
+            getString(R.string.app_opt_open_desktop)
+        )
+        if (item.custom) {
+            options.add(getString(R.string.app_opt_unpin))
+        }
+        try {
+            val dialog = AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(item.title)
+                .setItems(options.toTypedArray()) { _, which ->
+                    when (which) {
+                        0 -> {
+                            hideStartMenu()
+                            val desktop = HubPrefs.getDefaultDesktop(this) || item.desktopMode
+                            val zoom = HubPrefs.getDefaultZoom(this)
+                            createFloatingWindow(item.url, item.title, desktop, zoom, loadImmediately = true)
+                        }
+                        1 -> {
+                            hideStartMenu()
+                            val zoom = HubPrefs.getDefaultZoom(this)
+                            createFloatingWindow(item.url, item.title, desktopMode = true, zoomPercent = zoom, loadImmediately = true)
+                        }
+                        2 -> {
+                            HubPrefs.removeCustomShortcut(this, item.url)
+                            renderPinnedWebApps()
+                        }
+                    }
+                }
+                .setNegativeButton(R.string.btn_close, null)
+                .create()
+            dialog.window?.setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY)
+            dialog.show()
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun openAppInfo(packageName: String) {
+        hideStartMenu()
+        try {
+            val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                data = Uri.fromParts("package", packageName, null)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            startActivity(intent)
+        } catch (_: Exception) {
+            Toast.makeText(this, R.string.app_launch_error, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun uninstallApp(packageName: String) {
+        hideStartMenu()
+        try {
+            val intent = Intent(Intent.ACTION_DELETE).apply {
+                data = Uri.fromParts("package", packageName, null)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
             startActivity(intent)
         } catch (_: Exception) {
@@ -1612,6 +1715,18 @@ class FloatingWebService : Service() {
         cookieManager.setAcceptThirdPartyCookies(webView, true)
 
         webView.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(
+                view: WebView?,
+                request: WebResourceRequest?
+            ): WebResourceResponse? {
+                if (HubPrefs.getAdBlockerEnabled(this@FloatingWebService) &&
+                    AdBlocker.shouldBlock(request)
+                ) {
+                    return AdBlocker.emptyResponse()
+                }
+                return super.shouldInterceptRequest(view, request)
+            }
+
             override fun shouldOverrideUrlLoading(
                 view: WebView?,
                 request: WebResourceRequest?
@@ -1635,6 +1750,10 @@ class FloatingWebService : Service() {
                 }
                 applyZoomAndViewport(session)
                 applyLegacyDarkCssIfNeeded(session)
+                AdBlocker.applyCosmeticFilter(
+                    session.webView,
+                    HubPrefs.getAdBlockerEnabled(this@FloatingWebService)
+                )
                 injectScreenShareShim(session)
                 CookieManager.getInstance().flush()
             }
